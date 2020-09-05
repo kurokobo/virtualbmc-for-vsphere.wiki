@@ -11,6 +11,17 @@ So you can achieve:
   ![DRS](https://user-images.githubusercontent.com/2920259/92303692-5ce5c280-efb2-11ea-99ab-2dc2efd1a6a8.gif)
 
 
+## Caution
+
+Please be careful with **the determining vSphere DPM in a nested environment may not be accurate** because it cannot fully mimic the physical environment.
+
+* VirtualBMC for vSphere can't emulate the full feature of the real, physical BMC.
+* The vSphere DPM uses several metrics to determine whether the host should be turned on and off.
+* If information from the BMC is required for that exact decision, then a wrong decision may be made in a nested environment with VirtualBMC for vSphere.
+  * For example, the power consumption information cannot be provided, so the cost required to make a decision by vSphere DPM may not be calculated correctly.
+* The ACPI controls available in a nested environment are very limited. It is impossible to provide the P-State or C-State of the processer of the virtualized ESXi.
+
+
 ## VirtualBMC for vSphere configuration
 
 This is an example configuration diagram.
