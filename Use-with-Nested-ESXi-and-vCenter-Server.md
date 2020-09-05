@@ -116,8 +116,6 @@ Add your virtual BMC for your Nested-ESXi VMs by `vbmc` command. Again, this is 
 
 In this example, here I have 3 VMs as Nested-ESXis named `lab-vesxi01`, `02`, and `03` on the ESXi in my VMware vSphere environment. And those Nested-ESXis registered as actual ESXis named `vESXi01`, `02`, and `03` in the host cluster in the vCenter Server.
 
-![VirtualBMC for vSphere with Nested-KVM and oVirt](https://user-images.githubusercontent.com/2920259/92300219-3add4780-ef94-11ea-90fd-bebe4af9df10.png)
-
 Due to the behavior of vCenter Server, the BMC has to use port 623. To avoid port confliction, you have to specify one IP address for each virtual BMC by `--address` option.
 
 This is my example:
