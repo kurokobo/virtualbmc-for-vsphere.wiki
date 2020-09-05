@@ -4,8 +4,11 @@ In the vCenter Server, by using VirtualBMC for vSphere (`0.0.3` or later), you c
 
 So you can achieve:
 
-* Power-On the virtual ESXi in the same way as for physical ESXi.
-* By enabling vSphere DPM for the cluster with virtual ESXis, the automated power control of ESXi hosts based on the load of the host cluster will work in your nested environment. It means the virtual ESXi will be entered standby mode or powered on fully automatically by vCenter Server.
+* **Power-On the virtual ESXi in the same way as for physical ESXi.**
+  ![Power-On](https://user-images.githubusercontent.com/2920259/92303685-522b2d80-efb2-11ea-8485-e50a13d72514.gif)
+
+* **By enabling vSphere DPM for the cluster with virtual ESXis, the automated power control of ESXi hosts based on the load of the host cluster will work in your nested environment. It means the virtual ESXi will be entered standby mode or powered on fully automatically by vCenter Server.**
+  ![DRS](https://user-images.githubusercontent.com/2920259/92303692-5ce5c280-efb2-11ea-99ab-2dc2efd1a6a8.gif)
 
 
 ## VirtualBMC for vSphere configuration
