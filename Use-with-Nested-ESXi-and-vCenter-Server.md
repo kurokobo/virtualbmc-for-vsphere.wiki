@@ -4,22 +4,25 @@ In the vCenter Server, by using VirtualBMC for vSphere (`0.0.3` or later), you c
 
 So you can achieve:
 
-* **Power-On the virtual ESXi in the same way as for physical ESXi.**
+* Power-On the virtual ESXi in the same way as for physical ESXi.
   ![Power-On](https://user-images.githubusercontent.com/2920259/92303685-522b2d80-efb2-11ea-8485-e50a13d72514.gif)
 
-* **By enabling vSphere DPM for the cluster with virtual ESXis, the automated power control of ESXi hosts based on the load of the host cluster will work in your nested environment. It means the virtual ESXi will be entered standby mode or powered on fully automatically by vCenter Server.**
+* By enabling vSphere DPM for the cluster with virtual ESXis, the automated power control of ESXi hosts based on the load of the host cluster will partially work in your nested environment.
+  It means the virtual ESXi will be entered standby mode or powered on by vCenter Server fully automatically.
   ![DRS](https://user-images.githubusercontent.com/2920259/92303692-5ce5c280-efb2-11ea-99ab-2dc2efd1a6a8.gif)
 
 
-## Caution
+## Notice
 
-Please be careful with **the determining vSphere DPM in a nested environment may not be accurate** because it cannot fully mimic the physical environment.
+Please be careful with the **recommendations presented in the vSphere DPM in nested environments may not be accurate or meet expectations** because nested environment cannot fully mimic the physical environment.
 
-* VirtualBMC for vSphere can't emulate the full feature of the real, physical BMC.
-* The vSphere DPM uses several metrics to determine whether the host should be turned on and off.
-* If information from the BMC is required for that exact decision, then a wrong decision may be made in a nested environment with VirtualBMC for vSphere.
-  * For example, the power consumption information cannot be provided, so the cost required to make a decision by vSphere DPM may not be calculated correctly.
-* The ACPI controls available in a nested environment are very limited. It is impossible to provide the P-State or C-State of the processer of the virtualized ESXi.
+* The **vSphere DPM uses several metrics** to determine whether the host should be turned on and off.
+* **It relies more strongly on information obtained directly from ESXi's own hardware** than just information obtained by IPMI over LAN that can be emulated by VirtualBMC.
+* However, the **information available from virtual hardware in a nested environment is very limited**.
+  * One of the typical information is power consumption. But the **power consumption of the nested ESXi itself is always ZERO**.
+  * This can be checked in the ESXi host's performance chart.
+* Also, the ACPI P-State and C-State are not available in the nested environment, therefore the CPU power management cannot be used.
+* As a result, the **cost calculations may not be accurate** and the **vSphere DPM recommendations may not be as expected**.
 
 
 ## VirtualBMC for vSphere configuration
@@ -202,6 +205,8 @@ Once the BMC has been registered, now you can enable vSphere DPM for the cluster
 
 ## Enable vSphere DPM
 
-Finally, you can enable vSphere DPM. Once you select **Automatic** as the **Automation Level**, you can observe the automated power control of ESXi hosts based on the load of the host cluster will work in your nested environment.
+Finally, you can enable vSphere DPM. Once you select **Automatic** as the **Automation Level**, you can observe the automated power control of ESXi hosts based on the load of the host cluster will partially work in your nested environment.
 
 It means the virtual ESXi will be entered standby mode or powered on fully automatically by vCenter Server.
+
+Please be careful with the **recommendations presented in the vSphere DPM in nested environments may not be accurate or meet expectations**. [See the Notice section above](#caution).
