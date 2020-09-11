@@ -209,4 +209,4 @@ Finally, you can enable vSphere DPM. Once you select **Automatic** as the **Auto
 
 It means the virtual ESXi will be entered standby mode or powered on fully automatically by vCenter Server.
 
-Please be careful with the **recommendations presented in the vSphere DPM in nested environments may not be accurate or meet expectations**. [See the Notice section above](#caution).
+Please be careful with the **recommendations presented in the vSphere DPM in nested environments may not be accurate or meet expectations**. [See the Notice section above](#notice).
