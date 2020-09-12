@@ -267,7 +267,7 @@ Or its provisioning:
 
 This seems a issue with the nested `httpd` container, not with VirtualBMC. The `httpd` container is running **on the Podman on the Bootstrap VM on the Libvirt on the Provisioner VM on the vSphere**, so it seems a little unstable.
 
-If it's occurred, you can simply **reset the VM** by [`Power`] > [`Reset`] menu.
+If it's occurred, you can simply **reset the VM** by [`Power`] > [`Reset`] menu to retry.
 
 
 ### Logs
