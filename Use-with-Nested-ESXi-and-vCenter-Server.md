@@ -105,7 +105,7 @@ $ ip a
 As described before, the daemon has to run by privileged users to use port 623. So you have to run the daemon with `sudo` or simply run it by `root` user.
 
 ```bash
-sudo vbmcd --foreground
+sudo vsbmcd --foreground
 ```
 
 Note that `--foreground` option is useful for troubleshooting.
@@ -113,7 +113,7 @@ Note that `--foreground` option is useful for troubleshooting.
 
 ### Create new BMCs
 
-Add your virtual BMC for your Nested-ESXi VMs by `vbmc` command. Again, this is an example diagram.
+Add your virtual BMC for your Nested-ESXi VMs by `vsbmc` command. Again, this is an example diagram.
 
 ![VirtualBMC for vSphere with Nested-ESXi and vCenter Server](https://user-images.githubusercontent.com/2920259/92301234-cd81e480-ef9c-11ea-9372-a2b7801ca219.png)
 
@@ -124,22 +124,22 @@ Due to the behavior of vCenter Server, the BMC has to use port 623. To avoid por
 This is my example:
 
 ```bash
-$ vbmc add lab-vesxi91 --address 192.168.0.242 --port 623 --viserver 192.168.0.201 --viserver-username vbmc@vsphere.local --viserver-password Vmware123!
-$ vbmc add lab-vesxi92 --address 192.168.0.243 --port 623 --viserver 192.168.0.201 --viserver-username vbmc@vsphere.local --viserver-password Vmware123!
-$ vbmc add lab-vesxi93 --address 192.168.0.244 --port 623 --viserver 192.168.0.201 --viserver-username vbmc@vsphere.local --viserver-password Vmware123!
+$ vsbmc add lab-vesxi91 --address 192.168.0.242 --port 623 --viserver 192.168.0.201 --viserver-username vsbmc@vsphere.local --viserver-password Vmware123!
+$ vsbmc add lab-vesxi92 --address 192.168.0.243 --port 623 --viserver 192.168.0.201 --viserver-username vsbmc@vsphere.local --viserver-password Vmware123!
+$ vsbmc add lab-vesxi93 --address 192.168.0.244 --port 623 --viserver 192.168.0.201 --viserver-username vsbmc@vsphere.local --viserver-password Vmware123!
 ```
 
-And then start each virtual BMC with `vbmc start` command.
+And then start each virtual BMC with `vsbmc start` command.
 
 
 ## Get the MAC addresses per virtual BMC
 
-Once the new virtual BMC has been created, internally, the fake MAC address has been generated. You can get this by `vbmc list --fakemac` command.
+Once the new virtual BMC has been created, internally, the fake MAC address has been generated. You can get this by `vsbmc list --fakemac` command.
 
 These MAC addresses will be used when you register the BMC in vCenter Server in a later step.
 
 ```
-$ vbmc list --fakemac
+$ vsbmc list --fakemac
 +-------------+---------+---------------+------+-------------------+
 | VM name     | Status  | Address       | Port | Fake MAC          |
 +-------------+---------+---------------+------+-------------------+
@@ -183,7 +183,7 @@ The required parameters are:
   * In this example, for the ESXi host nested in VM lab-vesxi01, it should be configured as `192.168.0.242`.
 * Enter the fake MAC address for your virtual BMC in the **BMC MAC address** field.
   * In this example, for the ESXi host nested in VM lab-vesxi01, it should be configured as `02:00:00:56:b4:bc`.
-  * You can check your fake MAC address by `vbmc list --fakemac` command.
+  * You can check your fake MAC address by `vsbmc list --fakemac` command.
 
 Once the `OK` pressed, the sanity check has been invoked. Check the task will be completed.
 
