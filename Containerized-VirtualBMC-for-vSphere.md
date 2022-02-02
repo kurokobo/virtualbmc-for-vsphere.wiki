@@ -44,9 +44,18 @@ $ docker-compose exec vbmc4vsphere vsbmc start kuro-vkvm92
 $ docker-compose exec vbmc4vsphere vsbmc start kuro-vkvm93
 
 # Get the list of virtual BMCs:
-$ docker-compose exec vbmc4vsphere vbmc list
+$ docker-compose exec vbmc4vsphere vsbmc list
 ```
 
+## Example: Build your own container image
+
+```bash
+# Download Dockerfile:
+$ curl -O https://raw.githubusercontent.com/kurokobo/virtualbmc-for-vsphere/main/docker/Dockerfile
+
+# Build new container image with tag
+$ docker build -t vbmc4vsphere:0.0.0
+```
 
 ## Consideration: Port binding
 
