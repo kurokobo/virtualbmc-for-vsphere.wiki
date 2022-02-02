@@ -9,41 +9,42 @@ There is also [`docker-compose.yml` file that can be used with Docker Compose](h
 
 ```bash
 # Start vBMC contaier in detached mode:
-$ docker run -d --name vbmc4vsphere -p "6231:6231/udp" -p "6232:6232/udp" -p "6233:6233/udp" -v vbmc-volume:/vbmc/.vbmc ghcr.io/kurokobo/vbmc4vsphere:0.0.4
+$ docker run -d --name vbmc4vsphere -p "6231:6231/udp" -p "6232:6232/udp" -p "6233:6233/udp" -v vsbmc-volume:/vsbmc ghcr.io/kurokobo/vbmc4vsphere:0.1.0
 
 # Create new virtual BMCs:
-$ docker exec -it virtualbmc vbmc add kuro-vkvm91 --port 6231 --viserver 192.168.0.201 --viserver-password Vmware123! --viserver-username vbmc@vsphere.local
-$ docker exec -it virtualbmc vbmc add kuro-vkvm92 --port 6232 --viserver 192.168.0.201 --viserver-password Vmware123! --viserver-username vbmc@vsphere.local
-$ docker exec -it virtualbmc vbmc add kuro-vkvm93 --port 6233 --viserver 192.168.0.201 --viserver-password Vmware123! --viserver-username vbmc@vsphere.local
+$ docker exec -it vbmc4vsphere vsbmc add kuro-vkvm91 --port 6231 --viserver 192.168.0.201 --viserver-username vsbmc@vsphere.local --viserver-password Vmware123!
+$ docker exec -it vbmc4vsphere vsbmc add kuro-vkvm92 --port 6232 --viserver 192.168.0.201 --viserver-username vsbmc@vsphere.local --viserver-password Vmware123!
+$ docker exec -it vbmc4vsphere vsbmc add kuro-vkvm93 --port 6233 --viserver 192.168.0.201 --viserver-username vsbmc@vsphere.local --viserver-password Vmware123!
 
 # Start virtual BMCs:
-$ docker exec -it virtualbmc vbmc start kuro-vkvm91
-$ docker exec -it virtualbmc vbmc start kuro-vkvm92
-$ docker exec -it virtualbmc vbmc start kuro-vkvm93
+$ docker exec -it vbmc4vsphere vsbmc start kuro-vkvm91
+$ docker exec -it vbmc4vsphere vsbmc start kuro-vkvm92
+$ docker exec -it vbmc4vsphere vsbmc start kuro-vkvm93
 
 # Get the list of virtual BMCs:
-$ docker exec -it virtualbmc vbmc list
+$ docker exec -it vbmc4vsphere vsbmc list
 ```
 
 
 ## Example: `docker-compose` commands
 
 ```bash
-# Start vBMC contaier in detached mode:
+# Download docker-compose.yml and start vBMC contaier in detached mode:
+$ curl -O https://raw.githubusercontent.com/kurokobo/virtualbmc-for-vsphere/main/docker/docker-compose.yml
 $ docker-compose up -d
 
 # Create new virtual BMCs:
-$ docker-compose exec virtualbmc vbmc add kuro-vkvm91 --port 6231 --viserver 192.168.0.201 --viserver-password Vmware123! --viserver-username vbmc@vsphere.local
-$ docker-compose exec virtualbmc vbmc add kuro-vkvm92 --port 6232 --viserver 192.168.0.201 --viserver-password Vmware123! --viserver-username vbmc@vsphere.local
-$ docker-compose exec virtualbmc vbmc add kuro-vkvm93 --port 6233 --viserver 192.168.0.201 --viserver-password Vmware123! --viserver-username vbmc@vsphere.local
+$ docker-compose exec vbmc4vsphere vsbmc add kuro-vkvm91 --port 6231 --viserver 192.168.0.201 --viserver-username vsbmc@vsphere.local --viserver-password Vmware123!
+$ docker-compose exec vbmc4vsphere vsbmc add kuro-vkvm92 --port 6232 --viserver 192.168.0.201 --viserver-username vsbmc@vsphere.local --viserver-password Vmware123!
+$ docker-compose exec vbmc4vsphere vsbmc add kuro-vkvm93 --port 6233 --viserver 192.168.0.201 --viserver-username vsbmc@vsphere.local --viserver-password Vmware123!
 
 # Start virtual BMCs:
-$ docker-compose exec virtualbmc vbmc start kuro-vkvm91
-$ docker-compose exec virtualbmc vbmc start kuro-vkvm92
-$ docker-compose exec virtualbmc vbmc start kuro-vkvm93
+$ docker-compose exec vbmc4vsphere vsbmc start kuro-vkvm91
+$ docker-compose exec vbmc4vsphere vsbmc start kuro-vkvm92
+$ docker-compose exec vbmc4vsphere vsbmc start kuro-vkvm93
 
 # Get the list of virtual BMCs:
-$ docker-compose exec virtualbmc vbmc list
+$ docker-compose exec vbmc4vsphere vbmc list
 ```
 
 
