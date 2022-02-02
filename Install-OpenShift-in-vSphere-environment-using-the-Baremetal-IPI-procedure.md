@@ -64,7 +64,7 @@ The VirtualBMC has to meet the following requirements:
 In this case, VirtualBMC is running on the Utility VM and configured as follows:
 
 ```bash
-$ vbmc list
+$ vsbmc list
 +--------------+---------+---------------+------+
 | VM name      | Status  | Address       | Port |
 +--------------+---------+---------------+------+
