@@ -4,7 +4,7 @@ In the oVirt, by using VirtualBMC for vSphere, you can enable the Power Manageme
 
 ## VirtualBMC for vSphere configuration
 
-Nothing special. Add your virtual BMC for your Nested-KVM VMs by `vbmc` command. There is no restriction of IP addresses or ports to bind.
+Nothing special. Add your virtual BMC for your Nested-KVM VMs by `vsbmc` command. There is no restriction of IP addresses or ports to bind.
 
 For example, here I have 3 VMs as Nested-KVMs named `lab-vkvm01`, `02`, and `03` on the ESXi in my VMware vSphere environment.
 
@@ -13,9 +13,9 @@ For example, here I have 3 VMs as Nested-KVMs named `lab-vkvm01`, `02`, and `03`
 To register as BMC of KVM on oVirt, there is no restriction of IP addresses or ports. So I can share the single IP address of VirtualBMC host for those 3 vBMCs. In this example, as shown in the diagram, the VirtualBMC host has `192.168.0.241`. The only thing I have to consider is to change port per VM. Then I should invoke:
 
 ```bash
-$ vbmc add lab-vkvm01 --port 6231 --viserver 192.168.0.201 --viserver-username vbmc@vsphere.local --viserver-password Vmware123!
-$ vbmc add lab-vkvm02 --port 6232 --viserver 192.168.0.201 --viserver-username vbmc@vsphere.local --viserver-password Vmware123!
-$ vbmc add lab-vkvm03 --port 6233 --viserver 192.168.0.201 --viserver-username vbmc@vsphere.local --viserver-password Vmware123!
+$ vsbmc add lab-vkvm01 --port 6231 --viserver 192.168.0.201 --viserver-username vsbmc@vsphere.local --viserver-password Vmware123!
+$ vsbmc add lab-vkvm02 --port 6232 --viserver 192.168.0.201 --viserver-username vsbmc@vsphere.local --viserver-password Vmware123!
+$ vsbmc add lab-vkvm03 --port 6233 --viserver 192.168.0.201 --viserver-username vsbmc@vsphere.local --viserver-password Vmware123!
 ```
 
 
