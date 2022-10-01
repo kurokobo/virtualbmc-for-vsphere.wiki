@@ -8,7 +8,7 @@ There is also [`docker-compose.yml` file that can be used with Docker Compose](h
 
 ```bash
 # Start vBMC contaier in detached mode:
-$ docker run -d --name vbmc4vsphere -p "6231:6231/udp" -p "6232:6232/udp" -p "6233:6233/udp" -v vsbmc-volume:/vsbmc ghcr.io/kurokobo/vbmc4vsphere:0.1.0
+$ docker run -d --name vbmc4vsphere -p "6231:6231/udp" -p "6232:6232/udp" -p "6233:6233/udp" -v vsbmc-volume:/vsbmc ghcr.io/kurokobo/vbmc4vsphere:0.3.0
 
 # Create new virtual BMCs:
 $ docker exec -it vbmc4vsphere vsbmc add kuro-vkvm91 --port 6231 --viserver 192.168.0.201 --viserver-username vsbmc@vsphere.local --viserver-password Vmware123!
