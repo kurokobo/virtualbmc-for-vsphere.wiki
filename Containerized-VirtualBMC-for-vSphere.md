@@ -65,6 +65,6 @@ Please note IPMI will use UDP instead of TCP. Therefore you have to add the stri
 
 ## Consideration: Data persistence
 
-All vBMC information that you added is stored under the path `/root/.vbmc` in the container.
+All vBMC information that you added is stored under the path `/vsbmc/.vsbmc` in the container.
 
 By mounting this path by your volume with `-v` option or `docker-compose.yml` file, the stored information can be persisted outside the container.
