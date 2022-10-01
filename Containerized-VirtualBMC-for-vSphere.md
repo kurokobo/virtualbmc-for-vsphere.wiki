@@ -4,7 +4,6 @@ The container image is available at [my GitHub Container Registory](https://gith
 
 There is also [`docker-compose.yml` file that can be used with Docker Compose](https://github.com/kurokobo/virtualbmc-for-vsphere/blob/master/docker/docker-compose.yml).
 
-
 ## Example: `docker` commands
 
 ```bash
@@ -25,26 +24,25 @@ $ docker exec -it vbmc4vsphere vsbmc start kuro-vkvm93
 $ docker exec -it vbmc4vsphere vsbmc list
 ```
 
-
-## Example: `docker-compose` commands
+## Example: `docker compose` commands
 
 ```bash
 # Download docker-compose.yml and start vBMC contaier in detached mode:
 $ curl -O https://raw.githubusercontent.com/kurokobo/virtualbmc-for-vsphere/main/docker/docker-compose.yml
-$ docker-compose up -d
+$ docker compose up -d
 
 # Create new virtual BMCs:
-$ docker-compose exec vbmc4vsphere vsbmc add kuro-vkvm91 --port 6231 --viserver 192.168.0.201 --viserver-username vsbmc@vsphere.local --viserver-password Vmware123!
-$ docker-compose exec vbmc4vsphere vsbmc add kuro-vkvm92 --port 6232 --viserver 192.168.0.201 --viserver-username vsbmc@vsphere.local --viserver-password Vmware123!
-$ docker-compose exec vbmc4vsphere vsbmc add kuro-vkvm93 --port 6233 --viserver 192.168.0.201 --viserver-username vsbmc@vsphere.local --viserver-password Vmware123!
+$ docker compose exec vbmc4vsphere vsbmc add kuro-vkvm91 --port 6231 --viserver 192.168.0.201 --viserver-username vsbmc@vsphere.local --viserver-password Vmware123!
+$ docker compose exec vbmc4vsphere vsbmc add kuro-vkvm92 --port 6232 --viserver 192.168.0.201 --viserver-username vsbmc@vsphere.local --viserver-password Vmware123!
+$ docker compose exec vbmc4vsphere vsbmc add kuro-vkvm93 --port 6233 --viserver 192.168.0.201 --viserver-username vsbmc@vsphere.local --viserver-password Vmware123!
 
 # Start virtual BMCs:
-$ docker-compose exec vbmc4vsphere vsbmc start kuro-vkvm91
-$ docker-compose exec vbmc4vsphere vsbmc start kuro-vkvm92
-$ docker-compose exec vbmc4vsphere vsbmc start kuro-vkvm93
+$ docker compose exec vbmc4vsphere vsbmc start kuro-vkvm91
+$ docker compose exec vbmc4vsphere vsbmc start kuro-vkvm92
+$ docker compose exec vbmc4vsphere vsbmc start kuro-vkvm93
 
 # Get the list of virtual BMCs:
-$ docker-compose exec vbmc4vsphere vsbmc list
+$ docker compose exec vbmc4vsphere vsbmc list
 ```
 
 ## Example: Build your own container image
@@ -54,7 +52,7 @@ $ docker-compose exec vbmc4vsphere vsbmc list
 $ curl -O https://raw.githubusercontent.com/kurokobo/virtualbmc-for-vsphere/main/docker/Dockerfile
 
 # Build new container image with tag
-$ docker build -t vbmc4vsphere:0.0.0
+$ docker build -t vbmc4vsphere:0.0.0 .
 ```
 
 ## Consideration: Port binding
@@ -64,7 +62,6 @@ You have to determine which port on the container host will be listening for IPM
 This container image does not expose any ports by default. All binding of the ports to be used must be specified in the `-p` option or `docker-compose.yml` file.
 
 Please note IPMI will use UDP instead of TCP. Therefore you have to add the strings `/udp` with your port binding as shown in the above example.
-
 
 ## Consideration: Data persistence
 
